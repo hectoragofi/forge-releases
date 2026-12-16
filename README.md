@@ -9,9 +9,9 @@ The source code lives in a private repository; this one only holds releases.
 
 ## Verify downloads
 
-Every release includes a `SHA256SUMS.txt` manifest with SHA-256 checksums for all published assets (`Forge_<version>_x64-setup.exe`, `Forge_<version>_android.apk`, and `latest.json`).
+Every release includes SHA-256 checksums: `SHA256SUMS.txt` covers `Forge_<version>_x64-setup.exe` and `latest.json`, and the Android app has its own `Forge_<version>_android.apk.sha256`.
 
-Download `SHA256SUMS.txt` from the same release into the folder where you saved the installer or APK, then verify the file before installing:
+Download the checksum file from the same release into the folder where you saved the installer or APK, then verify the file before installing. For the APK, use `Forge_<version>_android.apk.sha256` in place of `SHA256SUMS.txt` below.
 
 ### Windows (PowerShell)
 
