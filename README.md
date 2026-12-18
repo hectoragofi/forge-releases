@@ -37,3 +37,19 @@ shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 ```
 
 Confirm that your downloaded file reports `OK`.
+
+### Build provenance (SLSA attestation)
+
+Each release workflow also generates a SLSA build provenance attestation (`actions/attest-build-provenance`) for `Forge_<version>_x64-setup.exe` and `Forge_<version>_android.apk` (`latest.json` is verified via `SHA256SUMS.txt`).
+
+With the [GitHub CLI](https://cli.github.com/) installed, verify the downloaded binary against its build provenance:
+
+```sh
+# Windows installer
+gh attestation verify Forge_<version>_x64-setup.exe --repo hectoragofi/forge
+
+# Android APK
+gh attestation verify Forge_<version>_android.apk --repo hectoragofi/forge
+```
+
+> **Note:** Build provenance attestations are stored on the private `hectoragofi/forge` source repository, so `gh attestation verify` requires `gh auth login` with an account that has read access to `hectoragofi/forge`. If you do not have access to the source repository, verify downloads using the SHA-256 checksums above.
